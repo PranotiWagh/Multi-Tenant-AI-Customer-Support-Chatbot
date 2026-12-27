@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupportAI — Zero-API-Key Local AI Chatbot SaaS</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="landing-page">
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>SupportAI <span class="badge">100% Free • Local AI</span></h1>
+      <span>Powered by all-MiniLM-L6-v2 &amp; Local Ollama (with extractive fallback)</span>
+    </div>
+  </header>
+
+  <main class="split-layout">
+    <!-- Left Side: Quick Try & Customization + Auth -->
+    <section class="left-pane">
+      <div class="card">
+        <h2>Quick Try &amp; Live Customizer</h2>
+        <p class="card-desc">Customize the demo bot and upload a PDF to test it live on the website mockup.</p>
+
+        <div class="form-group">
+          <label for="demo-biz-name">Business / Bot Name</label>
+          <input id="demo-biz-name" type="text" value="Acme Support" />
+        </div>
+
+        <div class="form-group">
+          <label>Bot Logo (Preset or Upload)</label>
+          <div class="logo-controls">
+            <button type="button" class="preset-logo active" data-icon="💬">💬</button>
+            <button type="button" class="preset-logo" data-icon="🤖">🤖</button>
+            <button type="button" class="preset-logo" data-icon="⚡">⚡</button>
+            <button type="button" class="preset-logo" data-icon="🛡️">🛡️</button>
+            <input id="demo-logo-upload" type="file" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="demo-color">Primary Color</label>
+          <div class="color-row">
+            <input id="demo-color" type="color" value="#2563eb" />
+            <input id="demo-color-hex" type="text" value="#2563eb" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="demo-welcome">Welcome Message</label>
+          <input id="demo-welcome" type="text" value="Hi! Ask me anything about our docs." />
+        </div>
+
+        <form id="demo-pdf-form" class="upload-row">
+          <input id="demo-pdf-input" type="file" accept=".pdf" required />
+          <button class="btn btn-secondary" type="submit">Upload Demo PDF</button>
+        </form>
+        <div id="demo-upload-status" class="status-msg"></div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button id="tab-login" class="tab-btn active" type="button">Login</button>
+          <button id="tab-register" class="tab-btn" type="button">Register Business</button>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" required placeholder="you@company.com" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required placeholder="••••••••" />
+          </div>
+          <button class="btn btn-primary" type="submit">Sign In to Dashboard</button>
+        </form>
+
+        <form id="register-form" class="hidden">
+          <div class="form-group">
+            <label for="reg-business">Business Name</label>
+            <input id="reg-business" type="text" required minlength="2" placeholder="Acme Corp" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Work Email</label>
+            <input id="reg-email" type="email" required placeholder="support@acme.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" required minlength="6" placeholder="At least 6 characters" />
+          </div>
+          <button class="btn btn-primary" type="submit">Create Business Account</button>
+        </form>
+        <div id="auth-status" class="status-msg"></div>
+      </div>
+    </section>
+
+    <!-- Right Side: Live Website Mockup Preview -->
+    <section class="right-pane">
+      <div class="browser-mockup">
+        <div class="browser-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <div class="url-bar">https://your-business-website.com</div>
+        </div>
+        <div class="mock-site-body">
+          <div class="mock-hero">
+            <h2 id="mock-site-title">Acme Support</h2>
+            <p>This is a live preview of how your AI customer support widget looks and behaves on your website.</p>
+            <div class="mock-cards">
+              <div class="mock-card">Fast Local RAG</div>
+              <div class="mock-card">Zero API Keys</div>
+              <div class="mock-card">Shadow DOM Isolated</div>
+            </div>
+          </div>
+
+          <!-- Floating Chat Popup -->
+          <div id="preview-popup" class="preview-popup">
+            <div id="preview-header" class="preview-header">
+              <div class="preview-header-left">
+                <span id="preview-header-logo" class="preview-logo">💬</span>
+                <span id="preview-title">Acme Support</span>
+              </div>
+              <button id="preview-close" class="preview-close" type="button">&times;</button>
+            </div>
+            <div id="preview-messages" class="preview-messages"></div>
+            <form id="preview-chat-form" class="preview-input-row">
+              <input id="preview-chat-input" type="text" placeholder="Ask a question..." required />
+              <button id="preview-send-btn" type="submit">Send</button>
+            </form>
+          </div>
+
+          <!-- Floating Chat Bubble -->
+          <button id="preview-bubble" class="preview-bubble" type="button" aria-label="Toggle chat">
+            <span id="preview-bubble-logo">💬</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

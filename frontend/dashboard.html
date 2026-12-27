@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Admin Dashboard — SupportAI</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 id="biz-name">Loading...</h1>
+      <span>Business ID: <code id="biz-id">—</code></span>
+    </div>
+    <button id="logout-btn" class="btn btn-secondary" type="button">Logout</button>
+  </header>
+
+  <main class="dashboard-grid">
+    <!-- PDF Knowledge Base Manager -->
+    <section class="card">
+      <h2>PDF Knowledge Base</h2>
+      <p class="card-desc">Upload PDFs to train your isolated local AI support assistant.</p>
+      <form id="upload-form" class="upload-row">
+        <input id="pdf-input" type="file" accept=".pdf" multiple required />
+        <button class="btn btn-primary" type="submit">Upload PDFs</button>
+      </form>
+      <div id="upload-status" class="status-msg"></div>
+      <ul id="doc-list" class="doc-list"></ul>
+    </section>
+
+    <!-- Branding & Logo Settings -->
+    <section class="card">
+      <h2>Branding &amp; Logo Settings</h2>
+      <p class="card-desc">Upload a custom bot logo, set brand color, title, and welcome message.</p>
+      <form id="logo-form" class="upload-row">
+        <img id="logo-preview" src="" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;display:none;border:1px solid #e2e8f0;" />
+        <input id="logo-input" type="file" accept="image/*" required />
+        <button class="btn btn-secondary" type="submit">Upload Logo</button>
+      </form>
+      <div id="logo-status" class="status-msg"></div>
+
+      <form id="widget-form">
+        <div class="form-group">
+          <label for="widget-title">Chatbot Display Name</label>
+          <input id="widget-title" type="text" required maxlength="80" />
+        </div>
+        <div class="form-group">
+          <label for="welcome-msg">Welcome Message</label>
+          <textarea id="welcome-msg" rows="2" required maxlength="300"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="theme-color">Primary Theme Color</label>
+          <div class="color-row">
+            <input id="theme-color" type="color" value="#2563eb" />
+            <input id="theme-color-hex" type="text" value="#2563eb" pattern="^#[0-9a-fA-F]{6}$" />
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Save Widget Settings</button>
+        <div id="widget-status" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- Embed Code Generator -->
+    <section class="card">
+      <h2>Embed Code</h2>
+      <p class="card-desc">Paste this single script tag before <code>&lt;/body&gt;</code> on your website.</p>
+      <div id="embed-code" class="code-box"></div>
+      <button id="copy-embed-btn" class="btn btn-secondary" type="button">Copy Embed Code</button>
+      <div id="copy-status" class="status-msg"></div>
+    </section>
+
+    <!-- Live Test Preview -->
+    <section class="card">
+      <h2>Live Test Preview</h2>
+      <p class="card-desc">Test your chatbot against your uploaded PDFs right here.</p>
+      <div class="chat-panel">
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="test-chat-form" class="chat-input-row">
+          <input id="test-chat-input" type="text" placeholder="Ask a question..." required />
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
